@@ -1,35 +1,61 @@
 /*==================== DADOS DOS PROJETOS (MODAL DETALHADO) ====================*/
 const projetosData = {
+    "nolostmedia": {
+        titulo: "No Lost Media",
+        categoria: "Web & Desktop (Tauri)",
+        imagens: [
+            "/images/nolostmedia.svg"
+        ],
+        tags: ["React", "TypeScript", "Node.js", "Rust (Tauri)", "Cloudflare R2"],
+        descricao: "Plataforma web e launcher desktop voltados à preservação digital. A arquitetura combina front-end em React com TypeScript, camada BFF em Node.js e aplicação desktop leve construída em Rust (Tauri) com fluxo de setup automatizado e auto-update distribuído via Cloudflare R2.",
+        recursos: [
+            "Plataforma web em React + TypeScript integrada a um BFF dedicado em Node.js.",
+            "Launcher desktop leve e multiplataforma construído com Rust e Tauri.",
+            "Setup automatizado de ambiente local com verificação de integridade dos arquivos.",
+            "Pipeline de auto-update e distribuição de pacotes hospedado no Cloudflare R2.",
+            "Publicação ativa em produção acessível em nolost.media."
+        ],
+        stack: [
+            { nome: "React & TypeScript", desc: "Interface web e cliente do launcher com tipagem estrita" },
+            { nome: "Node.js (BFF)", desc: "Orquestração de metadados, rotas de API e integração de serviços" },
+            { nome: "Rust (Tauri)", desc: "Empacotamento desktop nativo, performance e controle de sistema de arquivos" },
+            { nome: "Cloudflare R2", desc: "Armazenamento de artefatos e entrega do sistema de auto-update" }
+        ],
+        linkDemo: "https://nolost.media",
+        textoDemo: "Acessar nolost.media",
+        iconeDemo: "bx bx-link-external",
+        linkGithub: "",
+        isPrivate: true
+    },
     "concord": {
         titulo: "Concord",
-        categoria: "Web & Desktop (Electron)",
+        categoria: "Microsoft Store & Web",
         imagens: [
             "/images/concord.png",
             "/images/concord-chat.png",
             "/images/concord-video.png"
         ],
-        tags: ["React", "Electron", ".NET / C#", "SignalR", "WebRTC", "Audio Streaming"],
-        descricao: "O Concord é uma plataforma completa de comunicação em tempo real inspirada no Discord. O projeto foi concebido e estruturado inicialmente em .NET para os serviços de mensageria e sinalização; posteriormente, sua interface web foi totalmente migrada para React, alcançando altíssima reatividade e fluidez no navegador. Para a experiência Desktop nativa multiplataforma, foi desenvolvido com Electron. O ecossistema suporta chamadas de voz de baixíssima latência via WebRTC, canais de texto dinâmicos com SignalR, salas permanentes e temporárias com expiração automática em 14 horas, além de streaming de áudio e vídeo compartilhado.",
+        tags: ["React", "Electron", "WebRTC", "PostgreSQL", "Cloudflare TURN"],
+        descricao: "Plataforma de comunicação por voz e texto em tempo real disponível na Web e como aplicativo Desktop publicado na Microsoft Store. Suporta chamadas de voz de baixa latência via WebRTC com relay Cloudflare TURN, persistência em PostgreSQL, salas dinâmicas e temas customizáveis.",
         recursos: [
-            "Arquitetura multiplataforma: Aplicação Web em React e versão Desktop nativa empacotada com Electron.",
-            "Evolução arquitetural: Inicialmente estruturado em .NET e migrado para ecossistema React moderno.",
-            "Comunicação por voz peer-to-peer criptografada de ponta a ponta com WebRTC.",
-            "Chat instantâneo e sinalização de presença em tempo real via SignalR.",
-            "Salas permanentes e salas temporárias com ciclo de vida automático de 14 horas.",
-            "Streaming de áudio e música sincronizados entre todos os participantes da chamada."
+            "Aplicativo Desktop empacotado com Electron e publicado oficialmente na Microsoft Store, além da versão Web em React.",
+            "Comunicação por voz em tempo real via WebRTC com suporte a Cloudflare TURN para estabilidade em diferentes redes.",
+            "Salas dinâmicas de voz e texto com presença instantânea e persistência em PostgreSQL.",
+            "Suporte a temas customizáveis e experiência consistente entre navegador e desktop.",
+            "Streaming de áudio e vídeo compartilhado entre os participantes da sala."
         ],
         stack: [
-            { nome: "React", desc: "Front-end reativo moderno com componentes modulares" },
-            { nome: "Electron", desc: "Aplicação Desktop nativa para Windows, macOS e Linux" },
-            { nome: ".NET / C#", desc: "Arquitetura base original e inteligência de sinalização" },
-            { nome: "SignalR & WebRTC", desc: "Mensageria instantânea e voz peer-to-peer de baixa latência" }
+            { nome: "React & Electron", desc: "Interface web reativa e distribuição desktop publicada na Microsoft Store" },
+            { nome: "WebRTC", desc: "Chamadas de voz e mídia em tempo real com baixa latência" },
+            { nome: "PostgreSQL", desc: "Persistência relacional de usuários, salas e configurações" },
+            { nome: "Cloudflare TURN", desc: "Travessia de NAT/firewall para conexões estáveis em produção" }
         ],
         linkDemo: "https://concord-olive.vercel.app/",
         linkGithub: "https://github.com/nathatargino/Concord-Repo/",
         isPrivate: false
     },
-    "deskjet-ai": {
-        titulo: "Deskjet AI",
+    "financeai": {
+        titulo: "FinanceAI",
         categoria: "Automação Multimodal & IA",
         imagens: [
             "/images/deskjet-bot.png",
@@ -37,137 +63,105 @@ const projetosData = {
             "/images/deskjet-charts.png",
             "/images/deskjet-table.png"
         ],
-        tags: ["Google Gemini AI", "n8n Workflows", "Multimodal (Áudio, Voz e OCR)", "Google Sheets API", "WhatsApp API", "Dashboard Reativo"],
-        descricao: "O Deskjet AI é um assistente financeiro inteligente e multimodal de alta produtividade. Através do WhatsApp com orquestração via n8n, o bot é capaz de compreender mensagens de texto, gravações de áudio/voz e fotografias de comprovantes ou notas fiscais físicas. O modelo Google Gemini realiza a análise multimodal completa: transcreve a voz, executa OCR em notas fiscais, extrai valores, datas e estabelecimentos, e categoriza automaticamente as despesas. Todos os dados são sincronizados instantaneamente com o Google Sheets e visualizados em um dashboard analítico reativo com gráficos de evolução, horários de pico e recomendações inteligentes de economia.",
+        tags: ["n8n", "Gemini AI", "Evolution API", "WhatsApp Bot"],
+        descricao: "Bot financeiro multimodal para WhatsApp construído com n8n, Evolution API e Google Gemini. Interpreta mensagens de texto, áudios e fotos de comprovantes/notas fiscais, extraindo valores, categorias e datas automaticamente para registro estruturado e acompanhamento em dashboard web.",
         recursos: [
-            "Entrada Multimodal Inteligente: Compreensão de mensagens em texto, áudios/notas de voz e fotos de comprovantes fiscais com OCR.",
-            "Processamento com Google Gemini: Análise contextual, extração precisa de valores e categorização preditiva instantânea.",
-            "Orquestração via n8n: Pipelines automatizados conectando mensageria, IA generativa e bancos de dados em nuvem.",
-            "Sincronização em Tempo Real com Google Sheets: Persistência estruturada e atualização bidirecional contínua.",
-            "Dashboard Analítico Avançado: Gráficos de evolução diária, distribuição por categoria, top 5 maiores despesas e horários de pico.",
-            "Auditoria Completa de Lançamentos: Tabela dinâmica com filtros avançados de busca e exportação para CSV e PDF."
+            "Processamento multimodal no WhatsApp: leitura de texto, transcrição de áudio e análise de comprovantes por imagem.",
+            "Extração estruturada de valores, datas, estabelecimentos e categorias usando Google Gemini.",
+            "Orquestração de webhooks e regras de negócio com workflows no n8n e Evolution API.",
+            "Registro automatizado dos lançamentos e acompanhamento visual em dashboard web.",
+            "Filtros de consulta, visão consolidada por categoria e auditoria de movimentações."
         ],
         stack: [
-            { nome: "Google Gemini AI", desc: "Análise multimodal de texto, áudio/voz e visão computacional em comprovantes" },
-            { nome: "n8n Workflow", desc: "Orquestração de fluxos automatizados, webhooks e regras de negócio" },
-            { nome: "Google Sheets API", desc: "Armazenamento estruturado e persistência de despesas na nuvem" },
-            { nome: "Dashboard Reativo", desc: "Interface analítica em tempo real com métricas, gráficos e exportação" }
+            { nome: "n8n", desc: "Orquestração de fluxos, webhooks e automação ponta a ponta" },
+            { nome: "Gemini AI", desc: "Interpretação multimodal de texto, áudio e imagens de comprovantes" },
+            { nome: "Evolution API", desc: "Integração de mensageria e recebimento de mídia no WhatsApp" },
+            { nome: "Dashboard Web", desc: "Visualização consolidada de gastos, gráficos e histórico" }
         ],
         linkDemo: "https://financeai-sigma-six.vercel.app/",
         linkGithub: "",
         isPrivate: true
     },
-    "auracommerce": {
-        titulo: "AuraCommerce",
-        categoria: "Full Stack .NET",
+    "gncertificadora": {
+        titulo: "GN Certificadora",
+        categoria: "SaaS Multi-Tenant (.NET)",
         imagens: [
-            "/images/auracommerce.png",
-            "/images/auracommerce-vendedores.png",
-            "/images/auracommerce-vendas.png"
+            "/images/gncertificadora.svg"
         ],
-        tags: ["ASP.NET Core MVC", "C#", "LINQ", "SQL Server", "Entity Framework Core", "Azure"],
-        descricao: "Sistema corporativo de gestão comercial e controle de vendas desenvolvido com ASP.NET Core MVC e C#. O AuraCommerce centraliza a governança de departamentos corporativos, cadastros e controle de equipes de vendedores e histórico operacional de vendas. Oferece consultas analíticas com filtros por período (busca simples e agrupada), cálculo automatizado de totalizadores em LINQ, operações transacionais completas de CRUD com validação de modelos e persistência íntegra em SQL Server.",
+        tags: ["C# (.NET)", "PostgreSQL", "Cloudflare R2", "Evolution API"],
+        descricao: "Plataforma SaaS multi-tenant desenvolvida em C# (.NET) para emissão e gestão de certificados digitais (A1). Centraliza clientes e arquivos com isolamento por tenant em PostgreSQL, armazenamento em nuvem no Cloudflare R2 e disparos automáticos de alertas de vencimento via WhatsApp com Evolution API.",
         recursos: [
-            "Gestão Estruturada de Departamentos: Organização e visualização dos setores da empresa.",
-            "Controle Completo de Vendedores: Gestão de equipe de vendas, salários base, e-mails e histórico com operações CRUD.",
-            "Filtros Dinâmicos de Vendas: Módulo de busca simples por intervalo de datas (Min/Max) com status de pedidos.",
-            "Cálculos em Tempo Real com LINQ: Agregação e somatório automático de faturamento total do período selecionado.",
-            "Persistência e Integridade: Modelagem relacional em SQL Server com Entity Framework Core e tratamento de concorrência.",
-            "Interface Moderna e Fluida: Layout escuro com navegação intuitiva e tabelas com ações rápidas de edição, visualização e exclusão."
+            "Arquitetura SaaS multi-tenant em C# (.NET) com isolamento lógico de dados por organização.",
+            "Gestão completa do ciclo de vida de certificados digitais A1 e controle de prazos.",
+            "Armazenamento seguro em nuvem dos arquivos digitais utilizando Cloudflare R2.",
+            "Monitoramento automatizado de vencimentos com envio proativo de alertas via WhatsApp (Evolution API).",
+            "Persistência transacional e consultas estruturadas em PostgreSQL."
         ],
         stack: [
-            { nome: "ASP.NET Core MVC", desc: "Arquitetura corporativa em C# com padrão MVC e controllers modulares" },
-            { nome: "LINQ & EF Core", desc: "Mapeamento objeto-relacional, agregação de vendas e queries performáticas" },
-            { nome: "SQL Server", desc: "Modelagem de dados, chaves estrangeiras e integridade transacional" },
-            { nome: "Microsoft Azure", desc: "Deploy em nuvem de alta disponibilidade com App Service" }
-        ],
-        linkDemo: "https://auracommerce.azurewebsites.net/",
-        linkGithub: "https://github.com/nathatargino/AuraCommerce",
-        isPrivate: false
-    },
-    "aurascale": {
-        titulo: "AuraScale",
-        categoria: "Gestão & Escalas Corporativas",
-        imagens: [
-            "/images/aurascale.png",
-            "/images/aurascale-dashboard.png"
-        ],
-        tags: ["C# .NET", "Algoritmos de Escala", "Gestão 5x2 e 6x1", "Painel de Rodízios", "SQL Server", "Azure Cloud"],
-        descricao: "Solução especializada para planejamento, gestão e otimização de escalas de colaboradores e turnos de trabalho (do modelo 5x2 ao 6x1). O AuraScale automatiza a distribuição de folgas, controle de horas extras e regras de descanso de segunda a domingo. Oferece um Painel de Gestão centralizado com telemetria da equipe (equipe total, colaboradores trabalhando e folgas ativas). (Aviso: A hospedagem online deste projeto encontra-se temporariamente pausada para manutenção técnica).",
-        recursos: [
-            "Algoritmo inteligente de distribuição de turnos e prevenção de choques de escala (5x2 e 6x1).",
-            "Painel de Gestão e Rodízios: Métricas de colaboradores ativos, de folga e modelos de escala.",
-            "Gestão preventiva de horas extras e conformidade com intervalos legais de descanso.",
-            "Módulo de geração e exportação de relatórios de cobertura de turnos.",
-            "Arquitetura com ASP.NET Core, modelagem relacional em SQL Server e deploy em nuvem na Azure."
-        ],
-        stack: [
-            { nome: "C# / .NET", desc: "Lógica de negócio, regras de rodízio e cálculos de grade" },
-            { nome: "SQL Server", desc: "Modelagem de colaboradores, jornadas e históricos de escalas" },
-            { nome: "ASP.NET Core", desc: "Camada de APIs, controladores e validações" },
-            { nome: "Microsoft Azure", desc: "Infraestrutura corporativa em nuvem" }
+            { nome: "C# (.NET)", desc: "Back-end, regras de negócio multi-tenant e rotinas agendadas" },
+            { nome: "PostgreSQL", desc: "Banco relacional com isolamento de tenants e auditoria de certificados" },
+            { nome: "Cloudflare R2", desc: "Armazenamento em nuvem para certificados A1 e anexos" },
+            { nome: "Evolution API", desc: "Envio automatizado de notificações de vencimento no WhatsApp" }
         ],
         linkDemo: null,
-        isPaused: true,
-        avisoPausado: "AuraScale: A hospedagem online está temporariamente pausada para manutenção técnica. O repositório segue acessível no GitHub!",
-        linkGithub: "https://github.com/nathatargino/AuraScale",
-        isPrivate: false
-    },
-    "infinitedex": {
-        titulo: "InfiniteDex",
-        categoria: "Consumo de API & Front-End",
-        imagens: [
-            "/images/infinitedex.png",
-            "/images/infinitedex-light.png",
-            "/images/infinitedex-busca.png"
-        ],
-        tags: ["JavaScript ES6+", "PokéAPI REST", "Dark/Light Mode", "Filtros Reativos", "UI/UX Fluida"],
-        descricao: "Catálogo interativo de alta performance que consome e normaliza dados da PokéAPI pública em tempo real. Implementa busca instantânea com debounce por nome e número, alternância completa de tema (Dark e Light Mode com persistência de preferência), cards dinâmicos categorizados por tipos elementares com paleta de cores dedicada e renderização assíncrona fluida.",
-        recursos: [
-            "Alternância Dinâmica de Tema: Suporte completo a Dark Mode e Light Mode com chaveamento instantâneo de interface.",
-            "Busca Instantânea Inteligente: Filtragem em tempo real por nome ou número do Pokémon com alta responsividade.",
-            "Consumo Assíncrono com PokéAPI: Requisições otimizadas via Fetch API e Promises para carregamento sem travamentos.",
-            "Cards Estilizados por Tipo: Paleta visual adaptativa baseada nos elementos (Planta, Fogo, Água, Inseto, Veneno, etc.).",
-            "Design Responsivo e Fluido: Layout adaptável para qualquer resolução de tela (desktop, tablet e mobile)."
-        ],
-        stack: [
-            { nome: "JavaScript Moderno", desc: "Manipulação avançada de DOM, Fetch API, Async/Await e estados" },
-            { nome: "PokéAPI REST", desc: "Consumo assíncrono de dados oficiais de monstros de bolso" },
-            { nome: "CSS3 Dinâmico", desc: "Variáveis de tema Dark/Light, Grid fluido e transições suaves" },
-            { nome: "GitHub Pages", desc: "Deploy contínuo e hospedagem rápida" }
-        ],
-        linkDemo: "https://nathatargino.github.io/Pokedex-integrado-ao-PokeApi-/",
-        linkGithub: "https://github.com/nathatargino/Pokedex-integrado-ao-PokeApi-",
-        isPrivate: false
+        linkGithub: "",
+        isPrivate: true
     },
     "servermaster": {
-        titulo: "Server Master",
-        categoria: "Desktop C# .NET 8 (Avalonia UI)",
+        titulo: "ServerMaster",
+        categoria: "Desktop .NET (Avalonia UI)",
         imagens: [
             "/images/servermaster.png",
             "/images/servermaster-console.png",
             "/images/servermaster-wizard.png"
         ],
-        tags: ["C# .NET 8", "Avalonia UI (XAML)", "CommunityToolkit.Mvvm", "Rx.NET", "Playit.gg API", "Google Drive API", "System.Diagnostics"],
-        descricao: "O Server Master é uma aplicação Desktop completa para gerenciamento e hospedagem de servidores de jogos multiplayer (Minecraft e Hytale). Desenvolvido com C# .NET 8 e Avalonia UI (XAML moderno multiplataforma), o aplicativo elimina a necessidade de configurações complexas de rede, roteador ou CGNAT através da integração nativa com os túneis dinâmicos do Playit.gg. O ecossistema conta com telemetria de hardware em tempo real (CPU, RAM alocada e Uptime), console reativo para visualização de logs e envio de comandos, além de rotinas de backup duplo (armazenamento local e sincronização automática na nuvem com o Google Drive).",
+        tags: ["C# (.NET 8)", "Avalonia UI", "MVVM", "Rx.NET"],
+        descricao: "Aplicação desktop multiplataforma em C# (.NET 8) e Avalonia UI para gerenciamento de múltiplas instâncias de servidores de jogos (Minecraft e Hytale). Integra túneis Playit.gg para exposição de rede sem port-forwarding, telemetria em tempo real via Rx.NET, console interativo e rotinas de backup.",
         recursos: [
-            "Criação Guiada (Wizard Multi-Step): Passos simplificados para configurar motor do jogo, memória RAM, rede e módulos para Minecraft (Paper, Purpur, Forge, Fabric) e Hytale.",
-            "Túnel Global Playit.gg: Instâncias automáticas e isoladas de túneis seguros que permitem amigos jogarem juntos sem abrir portas no roteador (sem CGNAT/Port-Forwarding).",
-            "Telemetria em Tempo Real: Monitoramento contínuo de CPU, memória RAM e tempo de atividade com métricas reativas via System.Diagnostics e Rx.NET.",
-            "Console e Terminal Integrado: Leitura assíncrona de StandardOutput/Error com filtros rápidos (INFO, WARN, ERR, CHAT) e envio de comandos via RCON / stdin.",
-            "Sistema de Backup Duplo: Salvamento automatizado de mundos e dados tanto em diretório local quanto em nuvem integrado com o Google Drive.",
-            "Interface Desktop Fluida: Dark Mode moderno construído sobre o Avalonia UI com animações suaves e arquitetura reativa MVVM."
+            "Gerenciamento simultâneo de múltiplas instâncias de servidores Minecraft e Hytale.",
+            "Integração com túneis Playit.gg para conectar jogadores sem configuração manual de roteador ou CGNAT.",
+            "Telemetria em tempo real (CPU, RAM e uptime) com arquitetura MVVM e fluxos reativos Rx.NET.",
+            "Console integrado com leitura assíncrona de logs, filtros e envio direto de comandos.",
+            "Assistente guiado para criação de instâncias e rotinas automatizadas de backup."
         ],
         stack: [
-            { nome: "C# & .NET 8", desc: "Núcleo de alta performance para controle de processos e ciclo de vida dos servidores" },
-            { nome: "Avalonia UI", desc: "Framework XAML moderno para entrega de aplicações Desktop elegantes e multiplataforma" },
-            { nome: "MVVM & Rx.NET", desc: "CommunityToolkit.Mvvm com Source Generators e fluxos reativos assíncronos para telemetria" },
-            { nome: "Playit.gg & Google Drive", desc: "Túneis dinâmicos de rede global e sincronização automática de backups em nuvem" }
+            { nome: "C# (.NET 8)", desc: "Controle de processos, I/O assíncrono e gerenciamento de instâncias" },
+            { nome: "Avalonia UI", desc: "Interface desktop multiplataforma em XAML moderno" },
+            { nome: "MVVM & Rx.NET", desc: "Separação limpa de estado e streams reativos de telemetria" },
+            { nome: "Playit.gg", desc: "Túneis de rede gerenciados diretamente pela aplicação" }
         ],
         linkDemo: "https://github.com/nathatargino/ServerMaster/releases/download/v1.0.7-20260903211230/ServerMaster-Setup.exe",
-        textoDemo: "Baixar Aplicação (.exe)",
+        textoDemo: "Baixar Instalador (.exe)",
         iconeDemo: "bx bx-download",
         linkGithub: "https://github.com/nathatargino/ServerMaster/",
+        isPrivate: false
+    },
+    "aurascale": {
+        titulo: "AuraScale",
+        categoria: "Web Corporativo (.NET 10)",
+        imagens: [
+            "/images/aurascale.png",
+            "/images/aurascale-dashboard.png"
+        ],
+        tags: ["ASP.NET Core MVC (.NET 10)", "C#", "Azure SQL", "Google OAuth"],
+        descricao: "Sistema web corporativo em ASP.NET Core MVC (.NET 10) para gestão de equipes e escalas de plantão (modelos 5x2 e 6x1). Automatiza distribuição de turnos, folgas e cobertura de equipe com autenticação via Google OAuth e persistência em Azure SQL.",
+        recursos: [
+            "Gestão de escalas de plantão e rodízios corporativos com controle de folgas e cobertura.",
+            "Autenticação integrada com Google OAuth para acesso seguro dos colaboradores e gestores.",
+            "Painel consolidado com indicadores de equipe ativa, turnos e escalas programadas.",
+            "Camada back-end construída em ASP.NET Core MVC (.NET 10) com C#.",
+            "Persistência relacional em Azure SQL e deploy estruturado em nuvem."
+        ],
+        stack: [
+            { nome: "ASP.NET Core MVC (.NET 10)", desc: "Aplicação web corporativa com controllers e regras de escala" },
+            { nome: "C#", desc: "Lógica de distribuição de plantões, validações e rodízios" },
+            { nome: "Azure SQL", desc: "Modelagem relacional de equipes, jornadas e histórico de escalas" },
+            { nome: "Google OAuth", desc: "Autenticação federada e controle de sessão" }
+        ],
+        linkDemo: null,
+        isPaused: true,
+        avisoPausado: "AuraScale: A hospedagem online está temporariamente pausada para manutenção técnica. O repositório segue acessível no GitHub!",
+        linkGithub: "https://github.com/nathatargino/AuraScale",
         isPrivate: false
     }
 };
@@ -189,7 +183,6 @@ function renderizarCarousel(imagens, titulo) {
 
     if (!track) return;
 
-    // Renderiza slides
     track.innerHTML = currentImagesList.map((imgUrl, i) => `
         <div class="carousel-slide">
             <img src="${imgUrl}" alt="${titulo} - Foto ${i + 1}" loading="lazy">
@@ -198,7 +191,6 @@ function renderizarCarousel(imagens, titulo) {
 
     track.style.transform = 'translateX(0%)';
 
-    // Se tiver mais de uma imagem, habilita controles e auto-scroll
     if (currentImagesList.length > 1) {
         if (btnPrev) btnPrev.style.display = "flex";
         if (btnNext) btnNext.style.display = "flex";
@@ -244,7 +236,7 @@ function iniciarAutoScroll() {
             if (!isCarouselPaused) {
                 irParaSlide(currentSlideIndex + 1);
             }
-        }, 3500); // transição a cada 3.5 segundos
+        }, 3500);
     }
 }
 
@@ -260,7 +252,6 @@ function reiniciarAutoScroll() {
     iniciarAutoScroll();
 }
 
-// Pausa ao passar o mouse sobre a imagem
 const bannerWrap = document.getElementById('modalBannerWrap');
 if (bannerWrap) {
     bannerWrap.addEventListener('mouseenter', () => {
@@ -279,23 +270,19 @@ function abrirModalProjeto(projetoId) {
     const modal = document.getElementById('modalProjeto');
     if (!modal) return;
 
-    // Renderiza carrossel com auto-scroll
-    const imagens = p.imagens && p.imagens.length > 0 ? p.imagens : [p.img];
+    const imagens = p.imagens && p.imagens.length > 0 ? p.imagens : ["/images/favicon.png"];
     renderizarCarousel(imagens, p.titulo);
 
     document.getElementById('modalCategoria').innerText = p.categoria;
     document.getElementById('modalTitulo').innerText = p.titulo;
     document.getElementById('modalDescricao').innerText = p.descricao;
 
-    // Tags
     const tagsContainer = document.getElementById('modalTags');
     tagsContainer.innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
 
-    // Recursos
     const recursosList = document.getElementById('modalRecursos');
     recursosList.innerHTML = p.recursos.map(r => `<li><i class='bx bx-check-circle'></i> <span>${r}</span></li>`).join('');
 
-    // Stack
     const stackContainer = document.getElementById('modalStack');
     stackContainer.innerHTML = p.stack.map(s => `
         <div class="stack-card">
@@ -304,7 +291,6 @@ function abrirModalProjeto(projetoId) {
         </div>
     `).join('');
 
-    // Links de ação
     const btnDemo = document.getElementById('modalLinkDemo');
     const btnGithub = document.getElementById('modalLinkGithub');
     const avisoPrivado = document.getElementById('modalAvisoPrivado');
@@ -315,7 +301,7 @@ function abrirModalProjeto(projetoId) {
         if (avisoPausado) {
             avisoPausado.style.display = "inline-flex";
             avisoPausado.onclick = () => {
-                mostrarToastAviso(p.avisoPausado || "AuraScale: Aplicação online temporariamente pausada para manutenção.");
+                mostrarToastAviso(p.avisoPausado || "Aplicação online temporariamente pausada para manutenção.");
             };
         }
     } else {
@@ -324,7 +310,7 @@ function abrirModalProjeto(projetoId) {
             btnDemo.href = p.linkDemo;
             btnDemo.style.display = "inline-flex";
             if (p.textoDemo) {
-                btnDemo.innerHTML = `<i class='${p.iconeDemo || "bx bx-download"}'></i> ${p.textoDemo}`;
+                btnDemo.innerHTML = `<i class='${p.iconeDemo || "bx bx-link-external"}'></i> ${p.textoDemo}`;
             } else {
                 btnDemo.innerHTML = `<i class='bx bx-link-external'></i> Acessar Aplicação Online`;
             }
@@ -342,20 +328,20 @@ function abrirModalProjeto(projetoId) {
         avisoPrivado.style.display = "none";
     }
 
-    // Abre o modal
     modal.classList.add('active');
-    document.body.style.overflow = "hidden"; // trava o scroll de fundo
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = "hidden";
 }
 
 function fecharModalProjeto() {
     const modal = document.getElementById('modalProjeto');
     if (!modal) return;
     modal.classList.remove('active');
-    document.body.style.overflow = ""; // restaura o scroll
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = "";
     pararAutoScroll();
 }
 
-// Fechamento ao clicar fora ou na tecla ESC
 window.addEventListener('click', (e) => {
     const modalProjeto = document.getElementById('modalProjeto');
     if (modalProjeto && e.target === modalProjeto) {
@@ -377,7 +363,6 @@ const header = document.querySelector('.header');
 const navLinks = document.querySelectorAll('.navbar a');
 const sections = document.querySelectorAll('section');
 
-// Toggle menu mobile
 if (menuIcon && navbar) {
     menuIcon.onclick = () => {
         menuIcon.classList.toggle('bx-x');
@@ -385,7 +370,6 @@ if (menuIcon && navbar) {
     };
 }
 
-// Fecha navbar ao clicar em qualquer item (mobile)
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         if (navbar && navbar.classList.contains('active')) {
@@ -395,16 +379,13 @@ navLinks.forEach(link => {
     });
 });
 
-// Scroll spy & sticky header
 window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
 
-    // Header sticky com efeito condensado
     if (header) {
         header.classList.toggle('sticky', scrollY > 60);
     }
 
-    // Active link indicator
     sections.forEach(sec => {
         const top = scrollY;
         const offset = sec.offsetTop - 180;
@@ -422,54 +403,27 @@ window.addEventListener('scroll', () => {
     });
 });
 
-/*==================== TYPED JS ====================*/
-if (document.querySelector('.multiplo-texto')) {
-    new Typed('.multiplo-texto', {
-        strings: ['Full Stack .NET', 'C#', 'ASP.NET Core', 'SQL Server e API´s', 'Automações e IA'],
-        typeSpeed: 80,
-        backSpeed: 50,
-        backDelay: 1400,
-        loop: true
-    });
-}
-
 /*==================== SCROLL REVEAL ====================*/
 if (typeof ScrollReveal !== 'undefined') {
     const sr = ScrollReveal({
-        distance: '40px',
-        duration: 1000,
-        delay: 150,
+        distance: '24px',
+        duration: 700,
+        delay: 100,
         easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
         reset: false
     });
 
-    sr.reveal('.status-badge, .hero-greeting', { delay: 100, origin: 'top' });
-    sr.reveal('.hero-title, .hero-role', { delay: 200, origin: 'left' });
-    sr.reveal('.hero-description, .hero-tech-pills', { delay: 300, origin: 'right' });
-    sr.reveal('.hero-actions, .social-media', { delay: 400, origin: 'bottom' });
+    sr.reveal('.status-badge, .hero-greeting', { delay: 60, origin: 'top' });
+    sr.reveal('.hero-title, .hero-role', { delay: 120, origin: 'bottom' });
+    sr.reveal('.hero-description, .hero-tech-pills', { delay: 180, origin: 'bottom' });
+    sr.reveal('.hero-actions, .social-media', { delay: 220, origin: 'bottom' });
 
-    sr.reveal('.section-header', { delay: 150, origin: 'top' });
-    sr.reveal('.bento-card', { interval: 150, origin: 'bottom' });
-    sr.reveal('.caixa-de-servicos', { interval: 120, origin: 'bottom' });
-    sr.reveal('.caixa-do-portfolio', { interval: 120, origin: 'bottom' });
-    sr.reveal('.contato-info-card', { delay: 200, origin: 'left' });
-    sr.reveal('.contato-form-card', { delay: 300, origin: 'right' });
-}
-
-/*==================== DOWNLOAD CV ====================*/
-const cvBtn = document.getElementById("cvbtn");
-if (cvBtn) {
-    cvBtn.addEventListener("click", function () {
-        const pdfPath = "css/assets/Nathã - Currículo.pdf";
-        window.open(pdfPath, "_blank");
-
-        const link = document.createElement("a");
-        link.href = pdfPath;
-        link.download = "Natha-Targino-Curriculo.pdf";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    });
+    sr.reveal('.section-header', { delay: 80, origin: 'top' });
+    sr.reveal('.bento-card', { interval: 100, origin: 'bottom' });
+    sr.reveal('.caixa-de-servicos', { interval: 80, origin: 'bottom' });
+    sr.reveal('.caixa-do-portfolio', { interval: 80, origin: 'bottom' });
+    sr.reveal('.contato-info-card', { delay: 120, origin: 'left' });
+    sr.reveal('.contato-form-card', { delay: 160, origin: 'right' });
 }
 
 /*==================== MÁSCARA TELEFONE ====================*/
